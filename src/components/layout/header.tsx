@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import {
   Menu,
   Phone,
@@ -25,6 +26,7 @@ import { motion } from "framer-motion";
 import { ThemeToggle } from "../theme-toggle";
 import { useTheme } from "next-themes";
 import { buildWhatsAppUrl, firmContact } from "@/lib/firm-data";
+import ServiceConsultationModal from "@/components/sections/service-consultation-modal";
 
 const whatsappUrl = buildWhatsAppUrl({ source: "website navigation" });
 
@@ -85,6 +87,7 @@ function Logo() {
 }
 
 export default function Header() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [visible, setVisible] = useState(true);
   const [scrolled, setScrolled] = useState(false);
@@ -169,10 +172,10 @@ export default function Header() {
                         ? "noopener noreferrer"
                         : undefined
                     }
+                    aria-current={!link.external && pathname === link.href ? "page" : undefined}
                     className={cn(
-                      "relative flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-foreground/70 transition-all",
-                      "hover:bg-accent/10 hover:text-accent",
-                      link.label === "Portal" &&
+                      "kanyi-nav-link relative flex items-center gap-1 rounded-full px-3 py-2 pb-3 text-sm font-medium text-foreground/80 transition-all hover:bg-accent/10 hover:text-accent",
+                      (link.label === "Portal" || (!link.external && pathname === link.href)) &&
                         "bg-accent/10 text-accent"
                     )}
                   >
@@ -196,7 +199,7 @@ export default function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat with us on WhatsApp"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-sm"
+                className="kanyi-icon-button flex h-11 w-11 items-center justify-center rounded-full border border-accent/20 bg-accent text-accent-foreground shadow-sm kanyi-whatsapp"
               >
                 <MessageCircle className="h-5 w-5" />
               </a>
@@ -208,7 +211,7 @@ export default function Header() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="rounded-full"
+                    className="kanyi-icon-button rounded-full"
                   >
                     <Menu className="h-6 w-6" />
                     <span className="sr-only">Open menu</span>
@@ -231,28 +234,40 @@ export default function Header() {
                     </div>
 
                     <nav className="flex flex-col p-6">
-                      {mobileNavLinks.map((link) => (
-                        <Link
-                          key={link.href}
-                          href={link.href}
-                          target={
-                            link.external ? "_blank" : undefined
-                          }
-                          rel={
-                            link.external
-                              ? "noopener noreferrer"
-                              : undefined
-                          }
-                          className="flex items-center justify-between border-b border-border/50 py-4 text-base font-medium transition-colors hover:text-accent"
-                          onClick={() => setIsOpen(false)}
-                        >
-                          {link.label}
+                      {mobileNavLinks.map((link) =>
+                        pathname.startsWith("/insights") &&
+                        link.href === "/#contact" ? (
+                          <ServiceConsultationModal
+                            key={link.href}
+                            className="kanyi-nav-link flex items-center justify-between border-b border-border/50 py-4 pb-5 text-base font-medium transition-colors hover:text-accent"
+                            initialMessage="I would like to make an enquiry."
+                          >
+                            {link.label}
+                          </ServiceConsultationModal>
+                        ) : (
+                          <Link
+                            key={link.href}
+                            href={link.href}
+                            target={
+                              link.external ? "_blank" : undefined
+                            }
+                            rel={
+                              link.external
+                                ? "noopener noreferrer"
+                                : undefined
+                            }
+                            aria-current={!link.external && pathname === link.href ? "page" : undefined}
+                            className="kanyi-nav-link flex items-center justify-between border-b border-border/50 py-4 pb-5 text-base font-medium transition-colors hover:text-accent"
+                            onClick={() => setIsOpen(false)}
+                          >
+                            {link.label}
 
-                          {link.external && (
-                            <ArrowUpRight className="h-4 w-4" />
-                          )}
-                        </Link>
-                      ))}
+                            {link.external && (
+                              <ArrowUpRight className="h-4 w-4" />
+                            )}
+                          </Link>
+                        ),
+                      )}
                     </nav>
 
                     <div className="mt-auto space-y-4 p-6">
@@ -262,7 +277,7 @@ export default function Header() {
                         data-conversion-source="mobile-header"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 font-semibold text-accent-foreground shadow-lg shadow-accent/20"
+                        className="kanyi-cta flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 font-semibold text-accent-foreground shadow-lg shadow-accent/20 kanyi-whatsapp"
                       >
                         <MessageCircle className="h-5 w-5" />
                         Chat on WhatsApp
@@ -272,7 +287,7 @@ export default function Header() {
                         href={`tel:${firmContact.phoneHref}`}
                         data-conversion-event="phone_clicked"
                         data-conversion-source="mobile-header"
-                        className="flex w-full items-center justify-center gap-2 rounded-full border border-border px-5 py-3 font-medium transition-colors hover:border-accent hover:text-accent"
+                        className="kanyi-outline flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-border px-5 py-3 font-medium"
                       >
                         <Phone className="h-4 w-4" />
                         {firmContact.phoneDisplay}
@@ -286,12 +301,21 @@ export default function Header() {
             {/* Desktop actions: contact + WhatsApp + theme, kept together for a cleaner control cluster. */}
             <div className="hidden xl:flex items-center gap-2">
               <Magnetic strength={0.08}>
-                <Link
-                  href="/#contact"
-                  className="inline-flex h-10 items-center rounded-full border border-border/70 bg-background/35 px-4 text-sm font-semibold text-foreground backdrop-blur transition-all hover:border-accent/50 hover:bg-accent/10 hover:text-accent"
-                >
-                  Contact
-                </Link>
+                {pathname.startsWith("/insights") ? (
+                  <ServiceConsultationModal
+                    className="kanyi-outline inline-flex h-10 items-center rounded-full border border-border/70 bg-background/35 px-4 text-sm font-semibold text-foreground backdrop-blur"
+                    initialMessage="I would like to make an enquiry."
+                  >
+                    Contact
+                  </ServiceConsultationModal>
+                ) : (
+                  <Link
+                    href="/#contact"
+                    className="kanyi-outline inline-flex h-10 items-center rounded-full border border-border/70 bg-background/35 px-4 text-sm font-semibold text-foreground backdrop-blur"
+                  >
+                    Contact
+                  </Link>
+                )}
               </Magnetic>
               <Magnetic strength={0.12}>
                 <a
@@ -300,7 +324,7 @@ export default function Header() {
                   data-conversion-source="desktop-header"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-accent-foreground shadow-md shadow-accent/20 transition-all hover:-translate-y-0.5 hover:bg-accent/90 hover:shadow-lg"
+                  className="kanyi-cta inline-flex h-10 items-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-accent-foreground shadow-md shadow-accent/20 kanyi-whatsapp"
                 >
                   <MessageCircle className="h-4 w-4" />
                   WhatsApp

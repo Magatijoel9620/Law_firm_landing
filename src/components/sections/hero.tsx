@@ -68,16 +68,16 @@ export default function Hero() {
               <Magnetic>
                 <Link
                   href="#contact"
-                  className="group inline-flex items-center gap-3 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground shadow-[0_18px_50px_rgba(0,0,0,.25)] transition-transform hover:scale-[1.02]"
+                  className="kanyi-cta group inline-flex min-h-12 items-center gap-3 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold tracking-[.01em] text-accent-foreground shadow-[0_18px_50px_rgba(0,0,0,.25)]"
                 >
                   Request a Consultation{" "}
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                  <ArrowUpRight className="kanyi-arrow h-4 w-4" />
                 </Link>
               </Magnetic>
               <Magnetic>
                 <Link
                   href="#practice-areas"
-                  className="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/[0.06] px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/10"
+                  className="kanyi-outline inline-flex min-h-12 items-center gap-3 rounded-full border border-white/25 bg-white/[0.06] px-6 py-3.5 text-sm font-semibold tracking-[.01em] text-white backdrop-blur-md"
                 >
                   Explore Practice Areas
                 </Link>

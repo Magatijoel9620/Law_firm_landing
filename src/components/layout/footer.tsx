@@ -65,7 +65,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-accent-foreground transition-all hover:-translate-y-1 hover:shadow-lg"
+                className="kanyi-icon-button flex h-11 w-11 items-center justify-center rounded-full border border-accent/25 bg-accent text-accent-foreground kanyi-whatsapp"
               >
                 <MessageCircle className="h-4 w-4" />
               </a>
@@ -83,10 +83,10 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="group inline-flex items-center gap-1 text-sm text-primary-foreground/70 transition-colors hover:text-accent"
+                    className="kanyi-text-link group inline-flex items-center gap-1 pb-2 text-sm text-primary-foreground/80 transition-colors hover:text-accent"
                   >
                     {link.label}
-                    <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
+                    <ArrowUpRight className="kanyi-arrow h-3.5 w-3.5 opacity-60 transition-opacity group-hover:opacity-100" />
                   </Link>
                 </li>
               ))}
@@ -104,10 +104,10 @@ export default function Footer() {
                 <li key={area.slug}>
                   <Link
                     href={`/services/${area.slug}`}
-                    className="group inline-flex items-start gap-1 text-sm leading-5 text-primary-foreground/70 transition-colors hover:text-accent"
+                    className="kanyi-text-link group inline-flex items-start gap-1 pb-2 text-sm leading-5 text-primary-foreground/80 transition-colors hover:text-accent"
                   >
                     {area.title}
-                    <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
+                    <ArrowUpRight className="kanyi-arrow mt-0.5 h-3.5 w-3.5 shrink-0 opacity-60 transition-opacity group-hover:opacity-100" />
                   </Link>
                 </li>
               ))}
@@ -149,7 +149,7 @@ export default function Footer() {
                 data-conversion-source="footer"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-start gap-3 text-sm text-primary-foreground/70 transition-colors hover:text-accent"
+                className="flex items-start gap-3 text-sm text-primary-foreground/70 transition-colors hover:text-accent kanyi-whatsapp"
               >
                 <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
                 <span>
@@ -210,7 +210,7 @@ export default function Footer() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/#contact"
-                className="inline-flex items-center justify-center rounded-full bg-primary-foreground px-6 py-3 text-sm font-semibold text-primary transition-all hover:-translate-y-0.5 hover:bg-primary-foreground/90"
+                className="kanyi-outline kanyi-enquiry-cta inline-flex min-h-12 items-center justify-center rounded-full border border-primary-foreground/30 px-6 py-3 text-sm font-semibold"
               >
                 Make an Enquiry
               </Link>
@@ -221,7 +221,7 @@ export default function Footer() {
                 data-conversion-source="footer"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/20 transition-all hover:-translate-y-0.5 hover:bg-accent/90"
+                className="kanyi-cta inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/20 kanyi-whatsapp"
               >
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp Us
@@ -237,13 +237,13 @@ export default function Footer() {
             Reserved.
           </p>
 
-          <p>
+          <p className="text-center">
             Designed &amp; developed by{" "}
             <a
               href="https://hempongroup.co.ke/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-primary-foreground/70 transition-colors hover:text-accent"
+              className="font-bold text-primary-foreground/80 transition-colors hover:text-accent"
             >
               Hempon Group
             </a>

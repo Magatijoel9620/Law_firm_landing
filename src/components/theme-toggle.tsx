@@ -13,7 +13,7 @@ export function ThemeToggle() {
     <Button
       variant="outline"
       size="icon"
-      className="rounded-full border-accent text-accent hover:bg-accent hover:text-accent-foreground"
+      className="kanyi-icon-button relative rounded-full border-accent/70 text-accent hover:bg-accent hover:text-accent-foreground"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       aria-label="Toggle light and dark theme"
       title="Toggle light and dark theme"

@@ -52,7 +52,13 @@ const formSchema = z.object({
 
 const whatsappUrl = buildWhatsAppUrl({ source: "contact section" });
 
-export default function Contact() {
+export default function Contact({
+  inModal = false,
+  initialMessage = "",
+}: {
+  inModal?: boolean;
+  initialMessage?: string;
+}) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = React.useState(false);
 
@@ -62,7 +68,7 @@ export default function Contact() {
       name: "",
       email: "",
       phone: "",
-      message: "",
+      message: initialMessage,
       website: "",
     },
   });
@@ -114,7 +120,9 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-secondary/30 py-20 sm:py-28"
+      className={inModal
+        ? "relative max-h-[70dvh] touch-pan-y overflow-y-auto overscroll-contain rounded-[inherit] bg-secondary/30 py-2 sm:py-4 scrollbar-hidden"
+        : "relative overflow-hidden bg-secondary/30 py-20 sm:py-28"}
     >
       {/* Decorative background */}
       <div className="pointer-events-none absolute inset-0">
@@ -122,25 +130,37 @@ export default function Contact() {
         <div className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-primary/5 blur-3xl" />
       </div>
 
-      <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal className="mx-auto mb-14 max-w-3xl text-center">
-          <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-[0.2em] text-accent">
-            Get in touch
-          </span>
+      <div
+        className={`container relative mx-auto ${
+          inModal ? "px-3 sm:px-4" : "px-4 sm:px-6 lg:px-8"
+        }`}
+      >
+        {!inModal && (
+          <Reveal className="mx-auto mb-14 max-w-3xl text-center">
+            <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+              Get in touch
+            </span>
 
-          <h2 className="font-headline text-3xl font-bold tracking-tight text-primary sm:text-4xl lg:text-5xl">
-            Let&apos;s Discuss Your Legal Needs
-          </h2>
+            <h2 className="font-headline text-3xl font-bold tracking-tight text-primary sm:text-4xl lg:text-5xl">
+              Let&apos;s Discuss Your Legal Needs
+            </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-            Whether you need legal advice, representation, or assistance with
-            a business or property matter, our team is ready to hear from you.
-          </p>
-        </Reveal>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+              Whether you need legal advice, representation, or assistance with
+              a business or property matter, our team is ready to hear from you.
+            </p>
+          </Reveal>
+        )}
 
-        <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+        <div
+          className={
+            inModal
+              ? "mx-auto max-w-2xl"
+              : "grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14"
+          }
+        >
           {/* Contact information */}
-          <Reveal>
+          {!inModal && <Reveal>
             <div className="space-y-8">
               <div>
                 <span className="text-sm font-semibold uppercase tracking-wider text-accent">
@@ -211,7 +231,7 @@ export default function Contact() {
                   data-conversion-source="contact-section"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group rounded-2xl border border-accent/20 bg-accent/5 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:bg-accent/10 hover:shadow-lg"
+                  className="group rounded-2xl border border-accent/20 bg-accent/5 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:bg-accent/10 hover:shadow-lg kanyi-whatsapp"
                 >
                   <div className="flex gap-4">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground">
@@ -251,10 +271,10 @@ export default function Contact() {
                         <p className="mt-2 text-sm leading-6 text-muted-foreground">{office.phone}</p>
                         <p className="text-sm leading-6 text-muted-foreground">{office.email}</p>
                         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
-                          <a href={office.mapUrl} data-conversion-event="office_directions_clicked" data-conversion-office={office.slug} data-conversion-source="contact-section" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline">Get directions <ExternalLink className="h-3.5 w-3.5" /></a>
-                          <a href={`tel:${office.phoneHref}`} data-conversion-event="phone_clicked" data-conversion-office={office.slug} data-conversion-source="contact-section" className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-accent">Call {office.phoneDisplay} <Phone className="h-3.5 w-3.5" /></a>
-                          <Link href={`/offices/${office.slug}`} className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-accent">Office details <ExternalLink className="h-3.5 w-3.5" /></Link>
-                          <a href={buildWhatsAppUrl({ office: office.city, source: "contact office card" })} data-conversion-event="whatsapp_clicked" data-conversion-office={office.slug} data-conversion-source="contact-section" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-accent">WhatsApp <MessageCircle className="h-3.5 w-3.5" /></a>
+                          <a href={office.mapUrl} data-conversion-event="office_directions_clicked" data-conversion-office={office.slug} data-conversion-source="contact-section" target="_blank" rel="noopener noreferrer" className="kanyi-text-link inline-flex items-center gap-1 pb-2 text-sm font-medium text-accent">Get directions <ExternalLink className="h-3.5 w-3.5" /></a>
+                          <a href={`tel:${office.phoneHref}`} data-conversion-event="phone_clicked" data-conversion-office={office.slug} data-conversion-source="contact-section" className="kanyi-text-link inline-flex items-center gap-1 pb-2 text-sm font-medium text-muted-foreground hover:text-accent">Call {office.phoneDisplay} <Phone className="h-3.5 w-3.5" /></a>
+                          <Link href={`/offices/${office.slug}`} className="kanyi-text-link inline-flex items-center gap-1 pb-2 text-sm font-medium text-muted-foreground hover:text-accent">Office details <ExternalLink className="h-3.5 w-3.5" /></Link>
+                          <a href={buildWhatsAppUrl({ office: office.city, source: "contact office card" })} data-conversion-event="whatsapp_clicked" data-conversion-office={office.slug} data-conversion-source="contact-section" target="_blank" rel="noopener noreferrer" className="kanyi-text-link inline-flex items-center gap-1 pb-2 text-sm font-medium text-muted-foreground hover:text-accent kanyi-whatsapp">WhatsApp <MessageCircle className="h-3.5 w-3.5" /></a>
                         </div>
                       </div>
                     </div>
@@ -267,7 +287,7 @@ export default function Contact() {
                 ))}
               </div>
             </div>
-          </Reveal>
+          </Reveal>}
 
           {/* Form */}
           <Reveal>
@@ -275,7 +295,13 @@ export default function Contact() {
               <Card className="overflow-hidden border-border/60 bg-background/90 shadow-2xl shadow-black/[0.06]">
                 <div className="h-1 w-full bg-accent" />
 
-                <CardHeader className="px-6 pb-4 pt-8 sm:px-8">
+                <CardHeader
+                  className={
+                    inModal
+                      ? "px-5 pb-3 pt-5 sm:px-8"
+                      : "px-6 pb-4 pt-8 sm:px-8"
+                  }
+                >
                   <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent">
                     <Send className="h-5 w-5" />
                   </div>
@@ -290,7 +316,11 @@ export default function Contact() {
                   </p>
                 </CardHeader>
 
-                <CardContent className="px-6 pb-8 sm:px-8">
+                <CardContent
+                  className={
+                    inModal ? "px-5 pb-5 sm:px-8" : "px-6 pb-8 sm:px-8"
+                  }
+                >
                   <Form {...form}>
                     <form
                       onSubmit={form.handleSubmit(onSubmit)}
@@ -363,7 +393,11 @@ export default function Contact() {
                             <FormControl>
                               <Textarea
                                 placeholder="Briefly tell us about your legal matter..."
-                                className="min-h-[150px] resize-none rounded-xl"
+                                className={
+                                  inModal
+                                    ? "min-h-[100px] resize-none rounded-xl"
+                                    : "min-h-[150px] resize-none rounded-xl"
+                                }
                                 {...field}
                               />
                             </FormControl>
@@ -384,7 +418,7 @@ export default function Contact() {
                         <Button
                           type="submit"
                           size="lg"
-                          className="h-12 w-full rounded-full bg-accent text-accent-foreground shadow-lg shadow-accent/20 transition-all hover:bg-accent/90 hover:shadow-xl"
+                          className="kanyi-cta h-12 w-full rounded-full bg-accent text-accent-foreground shadow-lg shadow-accent/20"
                           disabled={isSubmitting}
                         >
                           {isSubmitting ? (
@@ -415,7 +449,7 @@ export default function Contact() {
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-accent hover:underline"
+                      className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-accent hover:underline kanyi-whatsapp"
                     >
                       WhatsApp us
                       <MessageCircle className="h-4 w-4" />

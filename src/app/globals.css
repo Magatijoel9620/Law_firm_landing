@@ -110,6 +110,8 @@ body { overflow-x: hidden; }
     @apply border border-white/10 bg-white/[0.055] backdrop-blur-2xl backdrop-saturate-150 shadow-[0_24px_80px_rgba(0,0,0,.10)];
   }
   .text-balance { text-wrap: balance; }
+  .scrollbar-hidden { scrollbar-width: none; -ms-overflow-style: none; }
+  .scrollbar-hidden::-webkit-scrollbar { display: none; }
 }
 
 section[id] { scroll-margin-top: 92px; }
@@ -134,4 +136,106 @@ section[id] { scroll-margin-top: 92px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scroll-reveal[data-scroll-revealed="true"] :is(h1, h2, h3) { animation: none !important; }
+}
+
+
+/* Kanyi Editorial Motion — coordinated button, link and control refinements. */
+@layer components {
+  .kanyi-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transform: translateZ(0);
+    transition: color .24s ease, background-color .24s ease, border-color .24s ease, box-shadow .24s ease, transform .24s cubic-bezier(.22,1,.36,1);
+  }
+  .kanyi-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: hsl(var(--foreground) / .08);
+    opacity: 0;
+    transition: opacity .24s ease;
+  }
+  .kanyi-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 36px hsl(var(--accent) / .22); }
+  .kanyi-cta:hover::before { opacity: 1; }
+  .kanyi-cta:active { transform: translateY(0) scale(.985); box-shadow: 0 7px 18px hsl(var(--accent) / .16); }
+
+  .kanyi-outline {
+    position: relative;
+    transition: color .24s ease, background-color .24s ease, border-color .24s ease, box-shadow .24s ease, transform .24s ease;
+  }
+  .kanyi-outline:hover { transform: translateY(-2px); border-color: hsl(var(--accent) / .72); background-color: hsl(var(--accent) / .10); box-shadow: inset 0 0 0 1px hsl(var(--accent) / .18), 0 10px 26px hsl(var(--foreground) / .07); }
+  .kanyi-outline:active { transform: translateY(0) scale(.985); }
+
+  .kanyi-nav-link, .kanyi-text-link { position: relative; text-decoration: none; }
+  .kanyi-nav-link::after, .kanyi-text-link::after {
+    content: ""; position: absolute; left: 50%; bottom: .22rem; width: 34%; height: 1.5px;
+    border-radius: 999px; background: hsl(var(--accent)); transform: translateX(-50%);
+    transition: width .24s cubic-bezier(.22,1,.36,1), opacity .2s ease; opacity: .72;
+  }
+  .kanyi-nav-link:hover::after, .kanyi-nav-link:focus-visible::after, .kanyi-nav-link[aria-current="page"]::after,
+  .kanyi-text-link:hover::after, .kanyi-text-link:focus-visible::after { width: calc(100% - 1.5rem); opacity: 1; }
+  .kanyi-nav-link[aria-current="page"] { color: hsl(var(--accent)); background: hsl(var(--accent) / .09); }
+  .kanyi-arrow { transition: transform .22s cubic-bezier(.22,1,.36,1), color .22s ease; }
+  a:hover > .kanyi-arrow, button:hover > .kanyi-arrow, a:focus-visible > .kanyi-arrow { transform: translate(3px,-3px); }
+
+  .kanyi-icon-button { transition: transform .22s ease, background-color .22s ease, color .22s ease, border-color .22s ease, box-shadow .22s ease; }
+  .kanyi-icon-button:hover { transform: translateY(-2px); border-color: hsl(var(--accent) / .7); box-shadow: 0 10px 24px hsl(var(--accent) / .18); }
+  .kanyi-icon-button:active { transform: scale(.96); }
+
+  .kanyi-choice { transition: border-color .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease; }
+  .kanyi-choice:hover { transform: translateY(-1px); border-color: hsl(var(--accent) / .55); background: hsl(var(--accent) / .055); }
+  .kanyi-choice:active { transform: scale(.99); }
+}
+
+/* Shared keyboard and touch feedback. Keep native cursor behaviour on coarse pointers. */
+:where(a, button, [role="button"], input, textarea, select):focus-visible {
+  outline: 2px solid hsl(var(--accent) / .9); outline-offset: 3px;
+}
+@media (hover: none), (pointer: coarse) {
+  .kanyi-cta:hover, .kanyi-outline:hover, .kanyi-icon-button:hover, .kanyi-choice:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kanyi-cta, .kanyi-cta::before, .kanyi-outline, .kanyi-nav-link::after, .kanyi-text-link::after, .kanyi-arrow, .kanyi-icon-button, .kanyi-choice { transition: none !important; }
+}
+
+
+/* WhatsApp actions use their own brand colour without changing the firm's red CTA palette. */
+@layer components {
+  .kanyi-whatsapp {
+    --kanyi-whatsapp: 142 70% 45%;
+    color: #fff !important;
+    border-color: hsl(var(--kanyi-whatsapp) / .72) !important;
+  }
+  .kanyi-whatsapp:is(.kanyi-cta, .kanyi-icon-button) {
+    background-color: hsl(var(--kanyi-whatsapp)) !important;
+    color: #fff !important;
+    box-shadow: 0 10px 28px hsl(var(--kanyi-whatsapp) / .2);
+  }
+  .kanyi-whatsapp:is(.kanyi-cta, .kanyi-icon-button):hover {
+    background-color: hsl(142 72% 36%) !important;
+    border-color: hsl(142 72% 36%) !important;
+    color: #fff !important;
+    box-shadow: 0 16px 34px hsl(var(--kanyi-whatsapp) / .28);
+  }
+  .kanyi-whatsapp:not(.kanyi-cta):not(.kanyi-icon-button) {
+    color: hsl(var(--kanyi-whatsapp)) !important;
+  }
+  .kanyi-whatsapp:not(.kanyi-cta):not(.kanyi-icon-button):hover {
+    color: hsl(142 72% 34%) !important;
+  }
+  .kanyi-whatsapp svg { color: currentColor; }
+
+  /* Footer enquiry CTA follows the active theme and remains readable on hover. */
+  .kanyi-enquiry-cta {
+    background-color: hsl(var(--primary-foreground));
+    color: hsl(var(--primary));
+    border-color: hsl(var(--primary-foreground) / .3);
+  }
+  .kanyi-enquiry-cta:hover, .kanyi-enquiry-cta:focus-visible {
+    background-color: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+    border-color: hsl(var(--accent) / .8);
+  }
 }

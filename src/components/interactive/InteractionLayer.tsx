@@ -64,7 +64,7 @@ export function Magnetic({ children, strength = 0.22, className = "" }: { childr
 
   const reset = () => { x.set(0); y.set(0); };
   const move = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!ref.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!ref.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(pointer: coarse)").matches) return;
     const rect = ref.current.getBoundingClientRect();
     x.set((event.clientX - (rect.left + rect.width / 2)) * strength);
     y.set((event.clientY - (rect.top + rect.height / 2)) * strength);
@@ -100,7 +100,7 @@ export function TiltCard({ children, className = "" }: { children: React.ReactNo
   const sy = useSpring(rotateY, { stiffness: 220, damping: 24 });
 
   const move = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!ref.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!ref.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(pointer: coarse)").matches) return;
     const rect = ref.current.getBoundingClientRect();
     const px = (event.clientX - rect.left) / rect.width - 0.5;
     const py = (event.clientY - rect.top) / rect.height - 0.5;

@@ -96,7 +96,7 @@ export default function Home() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Kanyi J. & Company Advocates on WhatsApp"
-        className="fixed bottom-5 right-5 z-[70] flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-[#101411]/80 text-accent shadow-[0_16px_45px_rgba(0,0,0,.24)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:bg-accent hover:text-accent-foreground sm:bottom-7 sm:right-7"
+        className="kanyi-icon-button fixed bottom-5 right-5 z-[70] flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-[#25D366] text-white shadow-[0_16px_45px_rgba(37,211,102,.28)] backdrop-blur-xl sm:bottom-7 sm:right-7 kanyi-whatsapp"
       >
         <MessageCircle className="h-5 w-5" />
       </a>

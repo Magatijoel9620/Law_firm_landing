@@ -180,7 +180,7 @@ export const offices: FirmOffice[] = [
     phone: "020-2021788 · 0735 830575 · 0723 963919",
     phoneDisplay: "0735 830575",
     phoneHref: "+254735830575",
-    email: "jkanyi@swiftmombasa.com",
+    email: "jkanyi@swiftmombasa.com · info@kanyij-advocates.co.ke",
     mapQuery: "Kilifi Shopping Arcade, Kilifi, Kenya",
     mapUrl:
       "https://www.google.com/maps/search/?api=1&query=Kilifi+Shopping+Arcade%2C+Kilifi%2C+Kenya",
@@ -195,7 +195,7 @@ export const offices: FirmOffice[] = [
     phone: "0703 937485",
     phoneDisplay: "0703 937485",
     phoneHref: "+254703937485",
-    email: "kanyijmld@gmail.com",
+    email: "kanyijmld@gmail.com · info@kanyij-advocates.co.ke",
     mapQuery: "Ruby Plaza, Vasco da Gama Road, Malindi, Kenya",
     mapUrl:
       "https://www.google.com/maps/search/?api=1&query=Ruby+Plaza%2C+Vasco+da+Gama+Road%2C+Malindi%2C+Kenya",

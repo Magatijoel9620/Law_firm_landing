@@ -151,7 +151,7 @@ export default async function OfficePage({ params }: OfficePageProps) {
                     data-conversion-source="office-profile"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90 kanyi-whatsapp"
                   >
                     <MessageCircle className="h-4 w-4" /> WhatsApp this office
                   </a>

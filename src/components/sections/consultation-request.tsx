@@ -46,7 +46,13 @@ type ConsultationValues = z.infer<typeof consultationSchema>;
 
 const endpoint = firmContact.contactEndpoint;
 
-export default function ConsultationRequest() {
+export default function ConsultationRequest({
+  inModal = false,
+  initialService = "",
+}: {
+  inModal?: boolean;
+  initialService?: string;
+}) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const hasTrackedStart = useRef(false);
@@ -56,7 +62,7 @@ export default function ConsultationRequest() {
       name: "",
       email: "",
       phone: "",
-      service: "",
+      service: initialService,
       office: "",
       preferredDate: "",
       preferredTime: "",
@@ -66,6 +72,8 @@ export default function ConsultationRequest() {
   });
 
   useEffect(() => {
+    if (inModal) return;
+
     const params = new URLSearchParams(window.location.search);
     const requestedService = params.get("service");
     const requestedOffice = params.get("office");
@@ -89,7 +97,7 @@ export default function ConsultationRequest() {
           ?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     }
-  }, [form]);
+  }, [form, inModal]);
 
   async function onSubmit(values: ConsultationValues) {
     try {
@@ -137,41 +145,59 @@ export default function ConsultationRequest() {
 
   return (
     <section
-      id="consultation"
-      className="relative overflow-hidden bg-secondary/25 py-20 sm:py-28"
+      id={inModal ? undefined : "consultation"}
+      className={
+        inModal
+          ? "relative max-h-[70dvh] touch-pan-y overflow-y-auto overscroll-contain rounded-[inherit] bg-secondary/25 p-3 scrollbar-hidden sm:p-5"
+          : "relative overflow-hidden bg-secondary/25 py-20 sm:py-28"
+      }
     >
       <div className="pointer-events-none absolute -right-40 top-10 h-96 w-96 rounded-full bg-accent/[0.07] blur-3xl" />
-      <div className="container relative mx-auto grid gap-10 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16 lg:px-10">
-        <Reveal className="pt-4">
-          <span className="text-xs font-semibold uppercase tracking-[.28em] text-accent">
-            Take the next step
-          </span>
-          <h2 className="mt-4 font-headline text-4xl font-bold tracking-tight text-primary sm:text-5xl">
-            Request a consultation.
-          </h2>
-          <p className="mt-5 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
-            Tell us what you would like help with. A short outline and your
-            preferred office will give the team a useful starting point.
-          </p>
-          <div className="mt-8 space-y-4 text-sm leading-6 text-muted-foreground">
-            <p className="flex items-start gap-3">
-              <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-accent" />{" "}
-              Your preferred date and time are requests only, not confirmed
-              bookings.
+      <div
+        className={
+          inModal
+            ? "container relative mx-auto max-w-2xl"
+            : "container relative mx-auto grid gap-10 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16 lg:px-10"
+        }
+      >
+        {!inModal && (
+          <Reveal className="pt-4">
+            <span className="text-xs font-semibold uppercase tracking-[.28em] text-accent">
+              Take the next step
+            </span>
+            <h2 className="mt-4 font-headline text-4xl font-bold tracking-tight text-primary sm:text-5xl">
+              Request a consultation.
+            </h2>
+            <p className="mt-5 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
+              Tell us what you would like help with. A short outline and your
+              preferred office will give the team a useful starting point.
             </p>
-            <p className="rounded-xl border border-border/70 bg-background/70 p-4">
-              Please do not include confidential information, identity numbers,
-              case documents or sensitive personal details in this public form.
-              Submitting an enquiry does not establish a lawyer-client
-              relationship.
-            </p>
-          </div>
-        </Reveal>
+            <div className="mt-8 space-y-4 text-sm leading-6 text-muted-foreground">
+              <p className="flex items-start gap-3">
+                <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-accent" />{" "}
+                Your preferred date and time are requests only, not confirmed
+                bookings.
+              </p>
+              <p className="rounded-xl border border-border/70 bg-background/70 p-4">
+                Please do not include confidential information, identity
+                numbers, case documents or sensitive personal details in this
+                public form. Submitting an enquiry does not establish a
+                lawyer-client relationship.
+              </p>
+            </div>
+          </Reveal>
+        )}
 
         <Reveal>
-          <Card className="overflow-hidden border-border/70 bg-background/90 shadow-2xl shadow-black/[0.06]">
+          <Card className="overflow-hidden rounded-2xl border-border/70 bg-background/90 shadow-2xl shadow-black/[0.06]">
             <div className="h-1 w-full bg-accent" />
-            <CardHeader className="px-6 pb-4 pt-7 sm:px-8">
+            <CardHeader
+              className={
+                inModal
+                  ? "px-5 pb-3 pt-5 sm:px-7"
+                  : "px-6 pb-4 pt-7 sm:px-8"
+              }
+            >
               <CardTitle className="font-headline text-2xl text-primary">
                 Consultation details
               </CardTitle>
@@ -180,7 +206,11 @@ export default function ConsultationRequest() {
                 marked with an asterisk are required.
               </p>
             </CardHeader>
-            <CardContent className="px-6 pb-8 sm:px-8">
+            <CardContent
+              className={
+                inModal ? "px-5 pb-5 sm:px-7" : "px-6 pb-8 sm:px-8"
+              }
+            >
               <Form {...form}>
                 <form
                   onSubmit={form.handleSubmit(onSubmit)}
@@ -188,11 +218,13 @@ export default function ConsultationRequest() {
                     if (!hasTrackedStart.current) {
                       hasTrackedStart.current = true;
                       trackConversionEvent("consultation_form_started", {
-                        source: "homepage-consultation",
+                        source: inModal
+                          ? "service-consultation-modal"
+                          : "homepage-consultation",
                       });
                     }
                   }}
-                  className="space-y-5"
+                  className={inModal ? "space-y-4" : "space-y-5"}
                 >
                   <div className="grid gap-5 sm:grid-cols-2">
                     <FormField
@@ -344,7 +376,11 @@ export default function ConsultationRequest() {
                         <FormControl>
                           <Textarea
                             placeholder="Please provide a short, non-confidential summary of the assistance you are seeking..."
-                            className="min-h-[130px] resize-y rounded-xl"
+                            className={
+                              inModal
+                                ? "min-h-[100px] resize-y rounded-xl"
+                                : "min-h-[130px] resize-y rounded-xl"
+                            }
                             {...field}
                           />
                         </FormControl>
@@ -370,7 +406,7 @@ export default function ConsultationRequest() {
                     type="submit"
                     size="lg"
                     disabled={isSubmitting}
-                    className="h-12 w-full rounded-full bg-accent text-accent-foreground shadow-lg shadow-accent/20 hover:bg-accent/90"
+                    className="kanyi-cta h-12 w-full rounded-full bg-accent text-accent-foreground shadow-lg shadow-accent/20"
                   >
                     {isSubmitting ? (
                       <>

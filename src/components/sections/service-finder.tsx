@@ -67,7 +67,7 @@ export default function ServiceFinder() {
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Clear service search"
-                className="absolute right-4 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                className="kanyi-icon-button absolute right-4 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-transparent text-muted-foreground"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -80,7 +80,7 @@ export default function ServiceFinder() {
           {!query.trim() && (
             <div className="mt-5 flex flex-wrap justify-center gap-2">
               {["Property", "Business contracts", "Banking", "Insurance claims", "Court dispute", "Tax"].map((suggestion) => (
-                <button key={suggestion} type="button" onClick={() => setQuery(suggestion)} className="rounded-full border border-border bg-card px-4 py-2 text-xs font-medium text-muted-foreground transition-colors hover:border-accent/50 hover:text-accent">{suggestion}</button>
+                <button key={suggestion} type="button" onClick={() => setQuery(suggestion)} className="kanyi-choice min-h-10 rounded-full border border-border bg-card px-4 py-2 text-xs font-medium text-muted-foreground">{suggestion}</button>
               ))}
             </div>
           )}
@@ -112,9 +112,9 @@ export default function ServiceFinder() {
                   <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-border/60 pt-4">
                     <Link
                       href={`/services/${area.slug}`}
-                      className="inline-flex items-center gap-1 text-sm font-semibold text-accent transition-colors hover:text-accent/80"
+                      className="kanyi-text-link group inline-flex items-center gap-1 pb-2 text-sm font-semibold text-accent transition-colors hover:text-accent/80"
                     >
-                      Explore service <ArrowUpRight className="h-4 w-4" />
+                      Explore service <ArrowUpRight className="kanyi-arrow h-4 w-4" />
                     </Link>
                     <a
                       href={buildWhatsAppUrl({ service: area.title, source: "legal service finder" })}
@@ -124,7 +124,7 @@ export default function ServiceFinder() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Enquire about ${area.title} on WhatsApp`}
-                      className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-accent"
+                      className="kanyi-text-link inline-flex items-center gap-1 pb-2 text-sm font-medium text-muted-foreground transition-colors hover:text-accent kanyi-whatsapp"
                     >
                       <MessageCircle className="h-4 w-4" /> Enquire
                     </a>
@@ -147,7 +147,7 @@ export default function ServiceFinder() {
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold transition-colors hover:border-accent hover:text-accent"
+                className="kanyi-outline min-h-11 rounded-full border border-border px-5 py-2.5 text-sm font-semibold"
               >
                 Show all services
               </button>
@@ -155,7 +155,7 @@ export default function ServiceFinder() {
                 href={buildWhatsAppUrl({ source: "service finder - no match" })}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90"
+                className="kanyi-cta inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground kanyi-whatsapp"
               >
                 <MessageCircle className="h-4 w-4" /> Contact the firm
               </a>

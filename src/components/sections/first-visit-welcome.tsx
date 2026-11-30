@@ -133,7 +133,7 @@ export default function FirstVisitWelcome() {
             type="button"
             onClick={dismiss}
             aria-label="Close welcome message"
-            className="!cursor-pointer absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background/90 text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:right-5 sm:top-5"
+            className="kanyi-icon-button !cursor-pointer absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background/90 text-muted-foreground sm:right-5 sm:top-5"
           >
             <X className="h-4 w-4" />
           </button>
@@ -181,7 +181,7 @@ export default function FirstVisitWelcome() {
               <Link
                 href="/#practice-areas"
                 onClick={dismiss}
-                className="!cursor-pointer group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-md transition hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="kanyi-cta !cursor-pointer group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-md"
               >
                 Explore our legal services
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -191,14 +191,14 @@ export default function FirstVisitWelcome() {
                 <Link
                   href="/#history"
                   onClick={dismiss}
-                  className="!cursor-pointer inline-flex items-center gap-1.5 transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="kanyi-text-link !cursor-pointer inline-flex items-center gap-1.5 pb-2 transition-colors hover:text-accent"
                 >
                   Discover the firm <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
                 <Link
                   href="/#attorneys"
                   onClick={dismiss}
-                  className="!cursor-pointer inline-flex items-center gap-1.5 transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="kanyi-text-link !cursor-pointer inline-flex items-center gap-1.5 pb-2 transition-colors hover:text-accent"
                 >
                   Meet our legal professionals <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
@@ -210,14 +210,14 @@ export default function FirstVisitWelcome() {
             <Link
               href="/#consultation"
               onClick={dismiss}
-              className="!cursor-pointer text-xs text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="kanyi-text-link !cursor-pointer pb-2 text-xs text-muted-foreground transition-colors hover:text-primary"
             >
               Request a consultation
             </Link>
             <button
               type="button"
               onClick={dismiss}
-              className="!cursor-pointer inline-flex min-h-10 items-center gap-2 rounded-full px-3 text-xs font-semibold text-primary transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="kanyi-outline !cursor-pointer inline-flex min-h-10 items-center gap-2 rounded-full border border-transparent px-3 text-xs font-semibold text-primary"
             >
               Continue browsing <ArrowRight className="h-3.5 w-3.5" />
             </button>
